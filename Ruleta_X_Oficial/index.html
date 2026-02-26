@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta Sí/No</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- VIDEO DE FONDO -->
+    <div class="video-container">
+        <video autoplay muted loop playsinline>
+            <source src="video/concierto.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <h1>Ruleta de Decisión</h1>
+
+        <div class="wheel-container">
+            <div id="ruleta" class="ruleta">
+                <div class="segment ganaste">Ganaste</div>
+                <div class="segment perdiste">Perdiste</div>
+            </div>
+            <div class="pointer">▼</div>
+        </div>
+
+        <div id="resultado" class="resultado"></div>
+
+        <!-- MODAL -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <p id="modal-text"></p>
+                <button id="modal-close">Aceptar</button>
+            </div>
+        </div>
+
+        <button id="girar">Girar</button>
+
+        <!-- REDES SOCIALES -->
+        <div class="social">
+            <a href="https://wa.me/573122180804" target="_blank">
+                <img src="img/WhatsApp.PNG" alt="WhatsApp">
+            </a>
+
+            <a href="https://www.facebook.com/share/1Aic12oZut/?mibextid=wwXIfr" target="_blank">
+                <img src="img/Facebook.PNG" alt="Facebook">
+            </a>
+
+            <a href="https://www.instagram.com/laxclub_?igsh=MXJ1dHJqa2gybW14Mw==" target="_blank">
+                <img src="img/Instagram-Icon.png" alt="Instagram">
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+:root {
+    --wheel-size: 240px;
+    --wheel-border: 8px;
+    --color-lose: #0084ff; 
+    --color-win: #ff0000; 
+    --text-color: #ffffff;
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* ============================= */
+/* GOOGLE FONT */
+/* ============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* ============================= */
+/* RESET GLOBAL */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font-family);
+    color: var(--text-color);
+}
+
+/* ============================= */
+/* VIDEO DE FONDO RESPONSIVE REAL */
+/* ============================= */
+
+.video-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh; /* 🔥 SOLUCION REAL PARA MOVILES */
+    overflow: hidden;
+    z-index: -1;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================= */
+/* CONTENEDOR PRINCIPAL */
+/* ============================= */
+
+.container {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ============================= */
+/* TITULO */
+/* ============================= */
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ============================= */
+/* RULETA */
+/* ============================= */
+
+.wheel-container {
+    position: relative;
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    margin: 20px auto;
+}
+
+.ruleta {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: var(--wheel-border) solid #fff;
+    background: conic-gradient(
+        var(--color-win) 0deg 180deg,
+        var(--color-lose) 180deg 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 3s cubic-bezier(0.1, 0, 0, 1);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* SEGMENTOS */
+
+.segment {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.segment.ganaste {
+    top: 50%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+}
+
+.segment.perdiste {
+    top: 50%;
+    left: 75%;
+    transform: translate(-50%, -50%);
+}
+
+/* FLECHA */
+
+.pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+/* RESULTADO */
+
+.resultado {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    animation: fadein 0.5s ease;
+}
+
+@keyframes fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================= */
+/* BOTÓN */
+/* ============================= */
+
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0066cc;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    background: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* ============================= */
+/* REDES SOCIALES */
+/* ============================= */
+
+.social {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.social img {
+    width: 45px;
+    height: 45px;
+}
+
+/* ============================= */
+/* MODAL */
+/* ============================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    width: 85%;
+    max-width: 320px;
+    text-align: center;
+    color: #333;
+}
+
+#modal-close {
+    margin-top: 15px;
+    background: #0066cc;
+    color: #fff;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    :root {
+        --wheel-size: 200px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .resultado {
+        font-size: 1.4rem;
+    }
+}
+
+/* ============================= */
+/* EXTRA: IMAGEN EN VEZ DE VIDEO EN MOVIL */
+/* ============================= */
+
+@media (max-width: 7608px) {
+    .video-container video {
+        display: none;
+    }
+
+    .video-container {
+        background: url("img/concierto.jpeg") center / cover no-repeat;
+    }
+}
